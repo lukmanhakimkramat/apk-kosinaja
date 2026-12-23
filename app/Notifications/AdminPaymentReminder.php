@@ -31,7 +31,7 @@ class AdminPaymentReminder extends Notification
                 'admin_jatuh_tempo',
 
             'tanggal' =>
-                now()->format('Y-m-d'),
+                now('Asia/Jakarta')->toDateString(),
 
             'title' =>
                 'Tagihan Belum Dibayar',

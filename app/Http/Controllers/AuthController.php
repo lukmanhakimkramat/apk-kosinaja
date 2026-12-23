@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Kost;
 use App\Models\User;
 use App\Notifications\AdminKostBaru;
+use App\Rules\RegistrationCaptcha;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -209,7 +210,7 @@ public function registerPenghuni(Request $request)
                 'regex:/[0-9]/',
                 'not_regex:/[^a-zA-Z0-9]/',
             ],
-            'g-recaptcha-response' => ['required', 'captcha'],
+            'g-recaptcha-response' => ['bail', 'required', 'string', new RegistrationCaptcha()],
         ],
         [
             'nama.required' => 'Nama wajib diisi.',
@@ -236,7 +237,7 @@ public function registerPenghuni(Request $request)
             'password.not_regex' => 'Password hanya boleh mengandung huruf besar, huruf kecil, dan angka.',
 
             'g-recaptcha-response.required' => 'Silakan centang CAPTCHA terlebih dahulu.',
-            'g-recaptcha-response.captcha' => 'Verifikasi CAPTCHA gagal. Silakan coba lagi.',
+            'g-recaptcha-response.string' => 'Verifikasi CAPTCHA gagal. Silakan coba lagi.',
         ]
     );
 
@@ -304,7 +305,7 @@ public function registerAdmin(Request $request)
             'alamat' => 'required|string|max:300',
 
             // Validasi CAPTCHA
-            'g-recaptcha-response' => ['required', 'captcha'],
+            'g-recaptcha-response' => ['bail', 'required', 'string', new RegistrationCaptcha()],
         ],
         [
             'nama.required' => 'Nama wajib diisi.',
@@ -336,7 +337,7 @@ public function registerAdmin(Request $request)
             'alamat.max' => 'Alamat kos terlalu panjang.',
 
             'g-recaptcha-response.required' => 'Silakan centang CAPTCHA terlebih dahulu.',
-            'g-recaptcha-response.captcha' => 'Verifikasi CAPTCHA gagal. Silakan coba lagi.',
+            'g-recaptcha-response.string' => 'Verifikasi CAPTCHA gagal. Silakan coba lagi.',
         ]
     );
 

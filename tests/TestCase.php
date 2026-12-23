@@ -9,6 +9,7 @@ abstract class TestCase extends BaseTestCase
 {
     protected function fakeRecaptcha(): string
     {
+        config(['captcha.sitekey' => 'local-site', 'captcha.secret' => 'local-secret']);
         NoCaptcha::shouldReceive('verifyResponse')
             ->once()
             ->andReturn(true);

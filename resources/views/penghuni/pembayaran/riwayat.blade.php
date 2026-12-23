@@ -28,8 +28,9 @@ $totalDitolak = $items
 ->where('status_validasi', 'ditolak')
 ->count();
 
-$totalNominal = $items->sum('nominal_pembayaran');
-
+$totalNominal = $items
+    ->where('status_validasi', 'diterima')
+    ->sum('nominal_pembayaran');
 @endphp
 
 
@@ -205,7 +206,7 @@ $totalNominal = $items->sum('nominal_pembayaran');
             <p class="text-sm
                        text-gray-500">
 
-                Total Pembayaran
+                Total Pembayaran Diterima
 
             </p>
 
@@ -224,8 +225,7 @@ $totalNominal = $items->sum('nominal_pembayaran');
                        text-gray-400
                        mt-1">
 
-                seluruh transaksi
-
+Pembayaran yang telah diverifikasi
             </p>
 
         </div>

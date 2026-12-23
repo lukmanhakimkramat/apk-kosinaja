@@ -358,7 +358,7 @@
                             <option value="{{ $h->id_harga_kamar }}" data-kamar="{{ $h->id_kamar }}"
                                 class="harga-option" hidden>
 
-                                Rp {{ number_format($h->harga, 0, ',', '.') }}
+                                Rp {{ \App\Support\Rupiah::format($h->harga) }}
                                 /
                                 {{ $h->periode->periode_penagihan }}
 

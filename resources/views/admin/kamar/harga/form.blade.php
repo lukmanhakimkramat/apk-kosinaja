@@ -169,17 +169,25 @@
                         </span>
                     </div>
 
-                    <input type="number" id="harga" name="harga" value="{{ old('harga', $item->harga) }}"
-                        placeholder="750000" min="0" class="w-full bg-gray-50 border border-gray-200 rounded-2xl pl-12 pr-4 py-3.5
-                               text-gray-800 placeholder-gray-400
-                               focus:outline-none focus:ring-2 focus:ring-[#6C8B6B]/20
-                               focus:border-[#6C8B6B] transition">
+                    <input type="number"
+    id="harga"
+    name="harga"
+    value="{{ old('harga', $item->harga) }}"
+    placeholder="750000"
+    min="0"
+    step="0.01"
+    max="999999999999.99"
+    class="w-full bg-gray-50 border border-gray-200
+    rounded-2xl pl-12 pr-4 py-3.5 text-gray-800
+    placeholder-gray-400 focus:outline-none
+    focus:ring-2 focus:ring-[#6C8B6B]/20
+    focus:border-[#6C8B6B] transition">
 
                 </div>
 
                 <p class="text-xs text-gray-400 mt-2">
-                    Masukkan nominal tanpa titik atau koma.
-                </p>
+Masukkan nominal harga tanpa pemisah ribuan.
+Gunakan titik untuk pecahan, contoh 850000.60.                </p>
 
             </div>
 

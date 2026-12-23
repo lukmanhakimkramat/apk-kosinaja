@@ -1781,16 +1781,16 @@
 
                     <div class="kos-price">
                         @if($hargaMin && $hargaMax && $hargaMin != $hargaMax)
-                        Rp {{ number_format($hargaMin, 0, ',', '.') }}
+                        Rp {{ \App\Support\Rupiah::format($hargaMin) }}
                         <span>
 
-                            – Rp {{ number_format($hargaMax, 0, ',', '.') }}
+                            – Rp {{ \App\Support\Rupiah::format($hargaMax) }}
 
                             / {{ $labelPeriode }}
 
                         </span>
                         @elseif($hargaMin)
-                        Rp {{ number_format($hargaMin, 0, ',', '.') }}
+                        Rp {{ \App\Support\Rupiah::format($hargaMin) }}
                         <span>
 
                             / {{ $labelPeriode }}

@@ -1149,7 +1149,7 @@ $embedDefault = 'https://maps.google.com/maps?q=' . urlencode((string) $kost->al
 
                     <div class="kamar-harga">
                         @if($hargaKamar)
-                        <div class="harga">Rp {{ number_format($hargaKamar->harga, 0, ',', '.') }}</div>
+                        <div class="harga">Rp {{ \App\Support\Rupiah::format($hargaKamar->harga) }}</div>
                         <div class="per">/ bulan</div>
                         @else
                         <div class="harga" style="font-size:.85rem;">Hubungi Kami</div>
@@ -1298,7 +1298,7 @@ $embedDefault = 'https://maps.google.com/maps?q=' . urlencode((string) $kost->al
 
                 <div class="harga-mulai">
                     @if($hargaMulai)
-                    Rp {{ number_format($hargaMulai, 0, ',', '.') }}
+                    Rp {{ \App\Support\Rupiah::format($hargaMulai) }}
                     <span>/ bulan</span>
                     @else
                     <span style="font-size:1rem;">Hubungi Kami</span>

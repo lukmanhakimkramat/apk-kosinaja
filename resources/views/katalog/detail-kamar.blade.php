@@ -1079,7 +1079,7 @@ $fasIcons = [
 
                     <div class="kamar-harga">
                         @if($hargaK)
-                        <div class="harga">Rp {{ number_format($hargaK->harga, 0, ',', '.') }}</div>
+                        <div class="harga">Rp {{ \App\Support\Rupiah::format($hargaK->harga) }}</div>
                         <div class="per">/ bulan</div>
                         @else
                         <div class="harga" style="font-size:0.85rem;">Hubungi Kami</div>
@@ -1114,8 +1114,7 @@ $fasIcons = [
                 <div class="harga-label">Harga sewa</div>
                 <div class="harga-mulai">
                     @if($hargaKamar)
-                    Rp {{ number_format($hargaKamar->harga, 0, ',', '.') }}
-                    <span>/ {{ $hargaKamar->periode->satuan_interval ?? '-' }}</span>
+Rp {{ \App\Support\Rupiah::format($hargaKamar->harga) }}                    <span>/ {{ $hargaKamar->periode->satuan_interval ?? '-' }}</span>
                     @else
                     <span style="font-size:1rem;">Hubungi Kami</span>
                     @endif
@@ -1150,7 +1149,7 @@ $fasIcons = [
 
         <strong>
 
-            Rp {{ number_format($harga->harga, 0, ',', '.') }}
+            Rp {{ \App\Support\Rupiah::format($harga->harga) }}
 
         </strong>
 

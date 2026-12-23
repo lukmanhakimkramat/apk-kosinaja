@@ -169,21 +169,24 @@ class Tagihan extends Model
     |
     */
 
-    public function calculateFinancialStatus(): string
-    {
-        if ($this->sisa_tagihan <= 0) {
-            return 'lunas';
-        }
-
-        if (
-            $this->tanggal_jatuh_tempo &&
-            now()->startOfDay()->gt($this->tanggal_jatuh_tempo->copy()->startOfDay())
-        ) {
-            return 'telat';
-        }
-
-        return 'pending';
+public function calculateFinancialStatus(): string
+{
+    // Tagihan yang telah lunas tetap berstatus lunas.
+    if ($this->sisa_tagihan <= 0) {
+        return 'lunas';
     }
+
+    // Bandingkan tanggal kalender berdasarkan WIB.
+    if (
+        $this->tanggal_jatuh_tempo &&
+        now('Asia/Jakarta')->toDateString() >
+        $this->tanggal_jatuh_tempo->toDateString()
+    ) {
+        return 'telat';
+    }
+
+    return 'pending';
+}
 
     /*
     |--------------------------------------------------------------------------

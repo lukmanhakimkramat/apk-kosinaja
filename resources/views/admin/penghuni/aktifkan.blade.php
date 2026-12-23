@@ -270,7 +270,7 @@
 
                     <option value="{{ $h->id_harga_kamar }}" data-kamar="{{ $h->id_kamar }}">
 
-                        Rp {{ number_format($h->harga, 0, ',', '.') }}
+                        Rp {{ \App\Support\Rupiah::format($h->harga) }}
 
                         /
 

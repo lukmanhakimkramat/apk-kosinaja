@@ -158,8 +158,7 @@
                         <td class="px-6 py-5">
 
                             <p class="font-bold text-[#0F0937]">
-                                Rp {{ number_format($i->harga, 0, ',', '.') }}
-                            </p>
+Rp {{ \App\Support\Rupiah::format($i->harga) }}                            </p>
 
                         </td>
 

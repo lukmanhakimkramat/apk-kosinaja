@@ -35,9 +35,13 @@
 @endphp
 <div class="header">
     <h1>Laporan Pembayaran Kost</h1>
-    <p>Periode: {{ \Carbon\Carbon::createFromFormat('!Y-m',
-    (strlen($bulanInput) <= 2 ? now('Asia/Jakarta')->year.'-'.$bulanInput : $bulanInput)
-)->translatedFormat('F Y') }}</p>
+    <p>Periode: {{
+    \Carbon\Carbon::createFromFormat(
+        '!Y-m',
+        $bulanInput,
+        'Asia/Jakarta'
+    )->translatedFormat('F Y')
+}}</p>
     <p>Dicetak: {{ now('Asia/Jakarta')->translatedFormat('d F Y, H:i') }} WIB</p>
 </div>
 

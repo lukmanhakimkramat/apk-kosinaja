@@ -298,14 +298,9 @@ if ($admin) {
     {
         $kostId = $r->user()->kost->id;
 
-        $bulanTahun = $r->get('bulan', now('Asia/Jakarta')->format('Y-m'));
+        $bulanTahun = $this->normalisasiPeriodePembayaran($r);
 
-        if (str_contains($bulanTahun, '-')) {
-            [$tahun, $bulan] = explode('-', $bulanTahun);
-        } else {
-            $bulan = $bulanTahun;
-            $tahun = now('Asia/Jakarta')->year;
-        }
+[$tahun, $bulan] = explode('-', $bulanTahun);
 
         // Filter bulan menurut kalender WIB, tetapi bandingkan timestamp UTC.
         abort_unless(checkdate((int) $bulan, 1, (int) $tahun), 422, 'Periode pembayaran tidak valid.');
@@ -517,14 +512,9 @@ $tagihan->user?->notify(
 
     public function exportPdf(Request $r)
     {
-        $bulanInput = $r->get('bulan', now('Asia/Jakarta')->format('Y-m'));
+       $bulanInput = $this->normalisasiPeriodePembayaran($r);
 
-        if (str_contains($bulanInput, '-')) {
-            [$tahun, $bulan] = explode('-', $bulanInput);
-        } else {
-            $bulan = $bulanInput;
-            $tahun = now('Asia/Jakarta')->year;
-        }
+[$tahun, $bulan] = explode('-', $bulanInput);
 
         $kostId = $r->user()->kost->id;
 
@@ -564,4 +554,51 @@ $tagihan->user?->notify(
             'laporan-pembayaran-' . $bulanInput . '.pdf'
         );
     }
+
+    private function normalisasiPeriodePembayaran(Request $r): string
+{
+    $input = $r->query(
+        'bulan',
+        now('Asia/Jakarta')->format('Y-m')
+    );
+
+    if (!is_string($input)) {
+        abort(422, 'Periode pembayaran tidak valid.');
+    }
+
+    $input = trim($input);
+
+    // Mendukung format YYYY-MM dan YYYY-MM-DD.
+    if (preg_match(
+        '/\A(\d{4})-(\d{2})(?:-(\d{2}))?\z/',
+        $input,
+        $matches
+    )) {
+        $tahun = (int) $matches[1];
+        $bulan = (int) $matches[2];
+        $hari = isset($matches[3])
+            ? (int) $matches[3]
+            : 1;
+
+        if (!checkdate($bulan, $hari, $tahun)) {
+            abort(422, 'Periode pembayaran tidak valid.');
+        }
+
+        return sprintf('%04d-%02d', $tahun, $bulan);
+    }
+
+    // Tetap mendukung format nomor bulan sebelumnya.
+    if (preg_match('/\A\d{1,2}\z/', $input)) {
+        $tahun = now('Asia/Jakarta')->year;
+        $bulan = (int) $input;
+
+        if (!checkdate($bulan, 1, $tahun)) {
+            abort(422, 'Periode pembayaran tidak valid.');
+        }
+
+        return sprintf('%04d-%02d', $tahun, $bulan);
+    }
+
+    abort(422, 'Format periode pembayaran tidak valid.');
+}
 }

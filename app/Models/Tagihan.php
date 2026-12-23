@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Validation\ValidationException;
 
 class Tagihan extends Model
 {
@@ -45,6 +46,36 @@ class Tagihan extends Model
         'tanggal_jatuh_tempo' => 'date',
         'validated_at' => 'datetime',
     ];
+
+    // Jalankan dalam transaksi perubahan hunian. Menghapus tagihan juga
+    // menghapus pembayarannya melalui foreign key ON DELETE CASCADE.
+    public static function clearUnpaidDrafts(RiwayatHunian $hunian): void
+    {
+        self::where('id_user', $hunian->id_user)
+            ->where('id_kamar', $hunian->id_kamar)
+            ->where('status', '!=', 'lunas')
+            ->whereDoesntHave('pembayaran')
+            ->delete();
+    }
+
+    public static function prepareNewStay(RiwayatHunian $hunian): void
+    {
+        // Tanggal keluar tidak memulai periode tagihan berikutnya.
+        $bills = self::where('id_user', $hunian->id_user)
+            ->where('id_kamar', $hunian->id_kamar)
+            ->whereDate('tanggal_mulai', '<', $hunian->tanggal_keluar)
+            ->whereDate('tanggal_selesai', '>=', $hunian->tanggal_masuk);
+
+        (clone $bills)->where('status', '!=', 'lunas')
+            ->whereDoesntHave('pembayaran')
+            ->delete();
+
+        if ($bills->exists()) {
+            throw ValidationException::withMessages([
+                'tanggal_masuk' => 'Periode ini bertumpuk dengan riwayat pembayaran penghuni di kamar ini. Periksa tanggal masuk dan keluar.',
+            ]);
+        }
+    }
 
     /*
     |--------------------------------------------------------------------------

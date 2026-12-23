@@ -334,20 +334,7 @@ class PengajuanPenghuniController extends Controller
             }
 
 
-            Tagihan::where(
-                    'id_user',
-                    $riwayatHunian->id_user
-                )
-                ->whereHas(
-                    'kamar',
-                    function ($query) use ($kost) {
-                        $query->where(
-                            'id_kost',
-                            $kost->id
-                        );
-                    }
-                )
-                ->delete();
+            Tagihan::prepareNewStay($riwayatHunian);
 
             /*
             |--------------------------------------------------------------------------

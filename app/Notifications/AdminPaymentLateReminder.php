@@ -42,7 +42,7 @@ class AdminPaymentLateReminder extends Notification
 
 
             'tanggal' =>
-                now()->format('Y-m-d'),
+                now('Asia/Jakarta')->toDateString(),
 
 
 
@@ -60,7 +60,7 @@ class AdminPaymentLateReminder extends Notification
             'message' =>
                 'Terdapat ' .
                 $this->jumlahTelat .
-                ' penghuni yang belum melakukan pembayaran.',
+                ' tagihan yang sudah melewati jatuh tempo.',
 
 
 

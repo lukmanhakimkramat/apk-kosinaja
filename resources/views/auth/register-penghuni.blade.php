@@ -415,28 +415,10 @@
 
                 </div>
 
+                @php($captchaReady = \App\Rules\RegistrationCaptcha::configured())
+                @include('auth.registration-captcha')
 
-               
-{{-- RECAPTCHA --}}
-<div class="mb-6">
-    <div class="scale-[0.92] lg:scale-100 origin-left">
-        {!! NoCaptcha::renderJs() !!}
-        {!! NoCaptcha::display() !!}
-    </div>
-
-    @if ($errors->has('g-recaptcha-response'))
-        <p class="text-red-500 text-sm mt-2">
-            {{ $errors->first('g-recaptcha-response') }}
-        </p>
-    @endif
-</div>
-
-
-
-                {{-- ========================================================= --}}
-                {{-- BUTTON --}}
-                {{-- ========================================================= --}}
-                <button type="submit" class="w-full bg-[#6C8B6B]
+                <button type="submit" @disabled(!$captchaReady) class="w-full bg-[#6C8B6B]
                            hover:bg-[#5B765A]
                            text-white font-semibold
                            py-3.5 lg:py-4

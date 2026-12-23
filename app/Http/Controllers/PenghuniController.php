@@ -241,8 +241,7 @@ class PenghuniController extends Controller
 
         DB::transaction(
             function () use (
-                $riwayatHunian,
-                $kost
+                $riwayatHunian
             ) {
                 /*
                 |--------------------------------------------------------------------------
@@ -258,45 +257,13 @@ class PenghuniController extends Controller
                         now(),
                 ]);
 
-                /*
-                |--------------------------------------------------------------------------
-                | HAPUS TAGIHAN YANG BELUM LUNAS
-                |--------------------------------------------------------------------------
-                |
-                | Penting:
-                |
-                | Hanya tagihan penghuni pada KOS INI.
-                |
-                | Jangan sampai tagihan penghuni pada kos lain
-                | ikut terhapus.
-                |
-                */
-
-                Tagihan::where(
-                        'id_user',
-                        $riwayatHunian->id_user
-                    )
-                    ->where(
-                        'status',
-                        '!=',
-                        'lunas'
-                    )
-                    ->whereHas(
-                        'kamar',
-                        function ($query) use ($kost) {
-                            $query->where(
-                                'id_kost',
-                                $kost->id
-                            );
-                        }
-                    )
-                    ->delete();
+                Tagihan::clearUnpaidDrafts($riwayatHunian);
             }
         );
 
         return back()->with(
             'success',
-            'Penghuni berhasil dinonaktifkan dan tagihan yang belum lunas pada kos ini telah dihapus.'
+            'Penghuni berhasil dinonaktifkan. Tagihan yang sudah memiliki transaksi tetap tersimpan.'
         );
     }
 
@@ -594,26 +561,7 @@ class PenghuniController extends Controller
                         'aktif',
                 ]);
 
-                /*
-                |--------------------------------------------------------------------------
-                | HAPUS TAGIHAN LAMA KOS INI
-                |--------------------------------------------------------------------------
-                */
-
-                Tagihan::where(
-                        'id_user',
-                        $riwayatHunian->id_user
-                    )
-                    ->whereHas(
-                        'kamar',
-                        function ($query) use ($kost) {
-                            $query->where(
-                                'id_kost',
-                                $kost->id
-                            );
-                        }
-                    )
-                    ->delete();
+                Tagihan::prepareNewStay($riwayatHunian);
 
                 /*
                 |--------------------------------------------------------------------------
